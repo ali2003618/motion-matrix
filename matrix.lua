@@ -47,7 +47,15 @@ local S = {
 local saved = { walkspeed = 16, jumppower = 50, hrpSize = Vector3.new(2, 2, 1) }
 
 local gui = Instance.new("ScreenGui")
-gui.Name = "MotionMatrix"; gui.IgnoreGuiInset = true; gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling; gui.ResetOnSpawn = false; gui.Parent = CoreGui
+gui.Name = "MotionMatrix"; gui.IgnoreGuiInset = true; gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling; gui.ResetOnSpawn = false
+local function safeParent()
+    if gethui then return gethui() end
+    local ok = pcall(function() return CoreGui.Name end)
+    if ok then return CoreGui end
+    return LP:WaitForChild("PlayerGui")
+end
+gui.Parent = safeParent()
+pcall(function() if syn and syn.protect_gui then syn.protect_gui(gui) end end)
 
 local blur = Instance.new("BlurEffect", Lighting); blur.Size = 0; blur.Name = "MM_Blur"
 
